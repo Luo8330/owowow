@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a29">
+  <meta name="description" content="守望档案：从智械危机到英雄重召的非官方世界观交互资料站。">
+  <title>守望档案 | OVERWATCH ARCHIVES</title>
+  <link rel="icon" type="image/webp" href="assets/overwatch-logo.webp">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="dossier.css">
+  <link rel="stylesheet" href="reader.css">
+  <link rel="preload" as="image" href="assets/cover.jpg">
+  <script defer src="archive.js"></script>
+  <script defer src="profiles.js"></script><script defer src="app.js"></script>
+  <script defer src="reader.js"></script>
+  <script defer src="interface.js"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17M13 4l8 8-8 8"/></symbol>
+    <symbol id="chev" viewBox="0 0 24 24"><path d="m8 4 8 8-8 8"/></symbol>
+    <symbol id="lens" viewBox="0 0 24 24"><circle cx="10.7" cy="10.7" r="7.6"/><path d="m16.3 16.3 5 5"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M5 3v18l16-9z"/></symbol>
+    <symbol id="shuffle" viewBox="0 0 24 24"><path d="M2 6h2q3 0 5 3m-7 9h2c6 0 8-12 14-12h4m-8 9q2 3 5 3h3M19 3l3 3-3 3m0 6 3 3-3 3"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+    <symbol id="shield" viewBox="0 0 24 24"><path d="M3 5l9-3 9 3v6c0 5-5 9-9 11-4-2-9-6-9-11Z"/></symbol>
+    <symbol id="damage" viewBox="0 0 24 24"><path d="M5 18V8l2-4 2 4v10m6 0V8l2-4 2 4v10M4 21h6m4 0h6"/></symbol>
+    <symbol id="support" viewBox="0 0 24 24"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6Z"/></symbol>
+    <symbol id="read" viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></symbol>
+    <symbol id="external" viewBox="0 0 24 24"><path d="M10 5H4v15h15v-6M13 3h8v8M21 3 10 14"/></symbol>
+  </svg>
+  <header class="site-header">
+    <a class="wordmark" href="#home" aria-label="守望档案首页"><i class="logo-frame"><img class="mark" src="assets/overwatch-logo.webp" alt="" width="38" height="38"></i><span>守望档案<small>OVERWATCH ARCHIVES</small></span></a>
+    <nav id="nav" aria-label="网站导航">
+      <a href="#timeline">历史</a><a href="#stories">剧情</a><a href="#heroes">英雄</a><a href="#factions">阵营</a><a href="#cinematics">影像</a>
+    </nav>
+    <div class="top-tools">
+      <button id="openSearch" aria-label="站内搜索" title="全站搜索（/）" aria-keyshortcuts="/"><svg><use href="#lens"/></svg></button>
+      <button id="randomHero" class="button primary"><svg><use href="#shuffle"/></svg>随机英雄</button>
+    </div>
+  </header>
+  <main>
+    <section id="home" class="hero">
+      <div class="hero-image"><img id="featureArt" src="assets/cover.jpg" alt="零点危机中的守望先锋小队" fetchpriority="high"></div>
+      <div class="hero-content">
+        <p class="kicker">OVERWATCH ARCHIVES</p>
+        <h1>守望<span>档案</span></h1>
+        <p class="hero-intro">从智械危机到英雄重召，回顾守望先锋的历史，<br>探索每一位英雄背后的故事。</p>
+        <div class="actions">
+          <a class="button primary" href="#timeline">探索历史 <svg><use href="#arrow"/></svg></a>
+          <a class="button secondary" href="#cinematics"><svg><use href="#play"/></svg>官方影像</a>
+        </div>
+      </div>
+      <div class="hero-controls">
+        <div class="slides" role="group" aria-label="切换首页画面">
+          <button id="previousScene" aria-label="上一张"><svg><use href="#chev"/></svg></button>
+          <div id="sceneDots"></div>
+          <button id="nextScene" aria-label="下一张"><svg><use href="#chev"/></svg></button>
+        </div>
+        <a id="featureLink" target="_blank" rel="noopener noreferrer" aria-live="polite"></a>
+      </div>
+    </section>
+    <section id="timeline" class="section paper">
+      <div class="section-heading"><div><h2>历史时间线</h2><p class="kicker">HISTORY</p></div><a class="more-link" href="#stories">完整剧情 <svg><use href="#arrow"/></svg></a></div>
+      <div class="timeline-layout">
+        <div class="timeline-nav" id="timelineNav" aria-label="历史阶段"></div>
+        <article class="timeline-article" id="timelineArticle" aria-live="polite"></article>
+      </div>
+    </section>
+    <section id="stories" class="section"><div class="section-heading"><div><p class="kicker">STORIES</p><h2>剧情与作品</h2></div><p>按事件顺序读主线，跟随英雄探索支线。含剧透。</p></div>
+<div class="hero-tools"><div class="filters" id="tabs"></div><label class="search"><svg><use href="#lens"/></svg><input type="search" autocomplete="off" id="findStory" aria-label="搜索剧情" placeholder="搜索人物、地点或作品"></label></div><p id="scount" role="status"></p><div id="slist"></div></section>
+<section id="heroes" class="section paper">
+      <div class="section-heading"><div><p class="kicker">HEROES</p><h2>英雄档案</h2></div><p>按职责与阵营筛选，也可以输入英雄名或技能名。</p></div>
+      <div class="hero-tools"><div class="filters" id="filters" aria-label="按阵营筛选"></div><div class="roster-tools">
+        <select id="roleFilter" aria-label="按职责筛选"><option value="">全部职责</option><option>重装</option><option>输出</option><option>支援</option></select>
+        <label class="search"><svg><use href="#lens"/></svg><input id="heroSearch" type="search" autocomplete="off" placeholder="英雄、别名或技能" aria-label="搜索英雄"></label></div></div>
+      <div id="filterStatus" hidden><span id="heroCountText" role="status"></span><button id="clearFilter"><svg><use href="#close"/></svg>清空筛选</button></div>
+      <div class="roster" id="roster"></div><button id="more" aria-controls="roster" class="button secondary">显示所有英雄</button>
+    </section>
+    <section id="factions" class="section">
+      <div class="section-heading"><div><p class="kicker">FACTIONS</p><h2>阵营与关系</h2></div><p>选择组织徽标，了解各方立场和成员。</p></div>
+      <div class="faction-layout">
+        <div class="faction-map">
+          <div class="map-title">组织关系示意 <span>选择节点查看</span></div>
+          <div class="faction-network">
+            <button class="network-node node-overwatch active" data-faction="overwatch"><img class="node-ico" src="assets/overwatch-logo.webp" alt="" width="40" height="40"><strong>守望先锋</strong><small>OVERWATCH</small></button>
+            <div class="relationship relationship-one">曾为下属组织</div><button class="network-node node-blackwatch" data-faction="blackwatch"><img class="node-ico" src="assets/blackwatch-emblem.png" alt="" width="40" height="40"><strong>暗影守望</strong><small>BLACKWATCH</small></button>
+            <div class="relationship relationship-two">长期对立</div><div class="relationship relationship-three">重召后冲突</div>
+            <button class="network-node node-talon" data-faction="talon"><img class="node-ico" src="assets/talon-emblem.png" alt="" width="40" height="40"><strong>黑爪</strong><small>TALON</small></button><button class="network-node node-null" data-faction="null"><img class="node-ico" src="assets/null-emblem.png" alt="" width="40" height="40"><strong>归零者</strong><small>NULL SECTOR</small></button>
+          </div>
+          <p class="map-note">关系示意并非当前实时阵营名单，以经典故事阶段为准。</p>
+        </div>
+        <div class="faction-info" id="factionInfo" aria-live="polite"></div>
+      </div>
+    </section>
+    <section id="cinematics" class="section paper">
+      <div class="section-heading"><div><p class="kicker">CINEMATICS</p><h2>官方影像馆</h2></div><p>选择短片，前往官方平台观看。</p></div>
+      <div class="video-grid" id="videoGrid"></div>
+      <p class="media-note">原视频由官方平台提供。本网站不存储、复制或重新上传视频及配乐，观看需要网络；播放可用性受平台及地区限制。</p>
+    </section>
+    <section id="sources" class="section source-section">
+      <div class="section-heading"><div><p class="kicker">SOURCES</p><h2>资料来源</h2></div><p>非官方学习项目。剧情由本站整理，部分名称使用地区译名。</p></div>
+      <div class="source-grid">
+        <div><h3>世界观资料</h3><ul id="textSources"></ul></div>
+        <div><h3>图像及影像</h3><p>原作图像与角色、名称、标志等知识产权归 Blizzard Entertainment 及相关权利人。本项目使用独立设计的网页界面，不复刻游戏 UI。</p><details><summary>展开全部图片来源</summary><ul id="imageSources"></ul></details><p><a class="source-link" href="https://ow.blizzard.cn/media/" target="_blank" rel="noopener noreferrer">守望先锋中国官方网站媒体资料</a></p><p><a class="source-link" href="https://www.blizzard.com/en-us/legal/c1ae32ac-7ff9-4ac3-a03b-fc04b8697010/blizzard-legal-faq" target="_blank" rel="noopener noreferrer">Blizzard 粉丝站资料使用说明</a></p></div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wordmark"><i class="logo-frame"><img class="mark" src="assets/overwatch-logo.webp" alt="" width="38" height="38"></i><span>守望档案<small>OVERWATCH ARCHIVES</small></span></div><p>非官方世界观学习站 · Web 程序设计</p><a href="#home">返回首页</a></footer>
+  <a href="#home" id="toTop" hidden aria-label="回到顶部" title="回到顶部"><svg><use href="#chev"/></svg></a>
+  <dialog id="quickFind" aria-label="站内搜索">
+    <div class="find-bar"><svg><use href="#lens"/></svg><input autofocus type="search" id="quickInput" autocomplete="off" aria-label="全站搜索" placeholder="英雄、技能、剧情、漫画或短片"><button aria-label="关闭搜索" id="closeSearch"><svg><use href="#close"/></svg></button></div>
+    <div id="matches"></div>
+  </dialog>
+  <dialog id="heroDialog" aria-labelledby="dossierName">
+    <div class="dossier-bar">
+      <button type="button" id="closeDialog" autofocus><span aria-hidden="true">‹</span> 返回档案</button>
+      <span class="dossier-title"><img src="assets/overwatch-logo.webp" alt="">英雄档案</span>
+      <div class="dossier-switch"><button type="button" id="heroPrev" aria-label="上一位英雄">‹</button><span id="heroCount"></span><button type="button" id="heroNext" aria-label="下一位英雄">›</button></div>
+    </div>
+    <div id="dialogBody"></div>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,90 @@
+html:has(#heroDialog[open]){overflow:hidden}
+#heroDialog{
+  position:fixed;inset:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;
+  padding:0;border:0;background:#0c1624;color:#f6f9fd;overscroll-behavior:contain;
+  overflow-y:auto;scrollbar-color:var(--tint) #101b2a;--gut:clamp(24px,6vw,120px);
+}
+#heroDialog::backdrop{background:#0c1624}
+#heroDialog button{color:inherit;background:none;border:0;padding:0}
+#heroDialog button:focus-visible{outline-color:var(--tint)}
+.dossier-width{width:min(1420px,100% - 2 * var(--gut));margin:auto}
+.dossier-bar,.dossier-switch,.dossier-title,#closeDialog,.hero-meta,.hero-meta span,.dossier-foot,.contacts,.skill-list{display:flex;align-items:center}
+.dossier-bar{height:66px;position:sticky;top:0;z-index:5;justify-content:space-between;background:#0c1624f7;padding:0 var(--gut);border-bottom:1px solid #ffffff25;font-weight:700}
+.dossier-title{position:absolute;left:50%;transform:translateX(-50%);gap:12px;letter-spacing:.12em}
+.dossier-title img{width:32px;height:32px;object-fit:contain}
+#closeDialog{gap:12px;min-height:44px}
+#closeDialog span,.dossier-switch button{font:normal 34px/1 Arial}
+.dossier-switch{gap:14px;color:#d3e1ef;font:600 14px/1.3 monospace}
+#heroDialog .dossier-switch button{width:42px;height:40px;border:1px solid #405268;border-radius:4px;background:#18283b;line-height:30px;padding-bottom:5px}
+#heroDialog .dossier-bar button:hover,#heroDialog .contacts button:hover,#heroDialog .story-links button:hover{border-color:var(--tint);color:var(--tint)}
+.dossier-cover{position:relative;isolation:isolate;display:flex;min-height:clamp(396px,34vw,610px);background:#101d2e}
+.dossier-art,.dossier-cover:after{position:absolute;inset:0;width:100%;height:100%;z-index:-2;object-fit:cover;object-position:65% 30%}
+.dossier-cover:after{content:'';z-index:-1;background:linear-gradient(90deg,#09111efc 0%,#091421da 24%,#0a16245e 49%,transparent 70%),linear-gradient(0deg,#0c1624 0%,transparent 23%)}
+.bio{padding-block:clamp(30px,3.4vw,64px) 40px}
+.dossier-en,.dossier-grid small{color:var(--tint);font:800 italic 16px/1.35 Arial,sans-serif;letter-spacing:.13em;text-transform:uppercase}
+.dossier-en:before{content:'';display:inline-block;width:24px;height:14px;transform:skewX(-24deg);background:repeating-linear-gradient(90deg,var(--tint) 0 5px,transparent 5px 8px);margin-right:9px}
+#dossierName{font-size:clamp(58px,6vw,106px);letter-spacing:.015em;transform:skewX(-9deg);width:fit-content;font-weight:950;margin:7px 0 16px;text-shadow:0 3px 10px #09132038}
+.hero-meta{gap:18px;font-size:15px;font-weight:600}
+.hero-meta b{background:var(--tint);color:#0d1723;padding:0 14px;clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%)}
+.hero-meta span{gap:7px}
+.hero-meta span+span{border-left:1px solid #ffffff66;padding-left:17px;line-height:1.15}
+.hero-meta img{width:21px;height:21px;object-fit:contain}
+.bio h3{margin:30px 0 8px;font-size:21px}
+.bio p{width:min(48%,550px);line-height:1.8;color:#eef4ff;text-shadow:0 1px 5px #000,0 0 10px #091420}
+.dossier-grid{display:grid;grid-template-columns:1.22fr 1fr;gap:clamp(32px,6vw,112px);padding-block:32px 38px}
+.dossier-grid h3{font-size:23px;display:flex;gap:10px;align-items:baseline;margin:0 0 18px}
+.dossier-grid small{font-size:11px;letter-spacing:.14em}
+.skill-list{gap:10px;flex-wrap:wrap;margin:0 0 16px}
+#heroDialog .skill-list button{display:grid;place-items:center;background:#192a3d;border:1px solid #475c74;border-radius:6px;width:62px;height:58px;transform:skewX(-6deg)}
+#heroDialog .skill-list button:hover{border-color:var(--tint)}
+#heroDialog .skill-list button[aria-pressed=true]{background:var(--tint);border-color:var(--tint);box-shadow:0 0 0 2px #0c1624,0 0 0 3px var(--tint)}
+.skill-list img{width:44px;height:35px;object-fit:contain;transform:skewX(6deg);filter:brightness(0) invert(1)}
+.skill-list [aria-pressed=true] img{filter:brightness(.08)}
+#skillCopy{position:relative;isolation:isolate;overflow:hidden;border-left:3px solid var(--tint);background:linear-gradient(108deg,#192b40,#142235);padding:18px 22px;min-height:122px}
+#skillName{font-size:19px;color:var(--tint)}
+#skillInfo{color:#dce6f3;font-size:15px;padding-top:5px}
+#skillArt{position:absolute;right:2%;top:5%;height:90%;max-width:45%;object-fit:contain;opacity:.07;z-index:-1}
+.contacts{gap:10px;flex-wrap:wrap;margin-bottom:26px}
+#heroDialog .contacts button,.contacts span{font-size:15px;display:flex;align-items:center;gap:9px;padding:0 13px;height:42px;background:#192a3c;border:1px solid #354b64;border-radius:5px}
+.contacts span{background:transparent;color:#cad8e5}
+.contacts img{height:40px;margin-left:-12px;border-radius:4px 0 0 4px;background:#364e66}
+#heroDialog .story-links button{width:100%;display:flex;align-items:center;gap:13px;padding:9px 0;text-align:left;border-top:1px solid #324156;font-size:16px}
+.story-links span{flex:none;color:var(--tint);font-size:13px}
+.story-links i{margin-left:auto;font:24px/1 Arial}
+.dossier-foot{border-top:1px solid #334256;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:20px 0 38px;color:#aebfcf;font-size:13px}
+.dossier-foot a.source-link{color:var(--tint);margin:0;font-size:15px}
+@media(max-width:960px){
+  #heroDialog{--gut:4vw}
+  .dossier-grid{grid-template-columns:1fr 1fr;gap:26px}
+  .bio p{width:53%;font-size:15px}
+  .dossier-cover:after{background:linear-gradient(90deg,#09111efa,#091421a1 48%,transparent 75%),linear-gradient(0deg,#0c1624,transparent 35%)}
+  #heroDialog .skill-list button{width:51px;height:50px}
+  .skill-list img{width:37px;height:30px}
+}
+@media(max-width:740px){
+  #heroDialog{--gut:5vw}
+  .dossier-title{display:none}
+  .dossier-bar{height:56px;font-size:15px}
+  .dossier-switch{gap:10px}
+  .dossier-art,.dossier-cover:after{height:clamp(235px,65vw,375px);object-position:80% 24%}
+  .dossier-cover:after{background:linear-gradient(0deg,#101d2e 0%,#101d2eb8 18%,transparent 55%)}
+  .bio{padding-block:calc(clamp(235px,65vw,375px) - 77px) 24px}
+  #dossierName{font-size:clamp(42px,10vw,60px);margin:5px 0 14px}
+  .hero-meta{font-size:13px;gap:9px;flex-wrap:wrap}
+  .hero-meta span+span{padding-left:10px}
+  .hero-meta img{width:17px;height:17px}
+  .hero-meta b{padding:0 10px}
+  .dossier-en{font-size:13px;text-shadow:0 1px 6px #000}
+  .bio h3{margin-top:21px;font-size:19px}
+  .bio p{width:100%;text-shadow:none}
+  .dossier-grid{grid-template-columns:100%;padding:23px 0;gap:26px}
+  .dossier-grid h3{font-size:20px;margin-bottom:15px}
+  .skill-list{gap:9px}
+  #heroDialog .skill-list button{width:clamp(46px,15vw,58px);height:49px}
+  #skillCopy{min-height:106px;padding:12px 16px}
+}
+
+#heroDialog .skill-source{display:inline-flex;align-items:center;gap:5px;margin-left:auto;font-size:13px;font-weight:500;white-space:nowrap;color:#c2d3e8}
+#heroDialog .skill-source svg{width:14px;height:14px}
+#heroDialog .skill-source:hover,#heroDialog .skill-source:focus-visible{color:var(--tint);text-decoration:underline}
+@media(max-width:380px){#heroDialog .abilities h3 small{display:none}}

@@ -1,0 +1,178 @@
+/* 首页短片选集 */
+.hero{padding-bottom:108px}
+.hero-intro{max-width:31em}
+.hero-controls{bottom:26px}
+.slides{gap:10px}
+#sceneDots{gap:12px}
+#sceneDots button{position:relative;isolation:isolate;overflow:hidden;width:clamp(72px,6.1vw,108px);aspect-ratio:1.88;padding:0;transform:skew(-8deg);border-radius:3px;outline-offset:4px;border:1px solid #e0efff70;background:#0d1926}
+#sceneDots button img{width:100%;height:100%;object-fit:cover;transform:skew(8deg) scale(1.18);opacity:.62;transition:opacity .2s}
+#sceneDots button:after{display:none}
+#sceneDots button[aria-pressed=true]{border-color:#ffbf75;box-shadow:0 0 0 2px var(--orange),0 4px 18px #0005}
+#sceneDots button:is(:hover,[aria-pressed=true]) img{opacity:1}
+#sceneDots button:hover{border-color:#fff}
+#featureLink{padding-block:5px}
+#featureLink:hover{color:#ffd292}
+#toTop:not([hidden]){position:fixed;z-index:20;right:1.4vw;bottom:22px;display:grid;place-items:center;width:42px;height:42px;border-radius:5px;box-shadow:0 3px 14px #0d244539;background:#122842;color:white;border:1px solid #7796b766}
+#toTop:hover{background:#ce5600}
+#toTop svg{transform:rotate(-90deg)}
+#matches button>svg:first-child{width:52px;height:42px;padding:9px;color:#ffc37a;background:#213852;border-radius:4px}
+#matches button img[src$=".png"][src*="profiles/"]{object-fit:contain;padding:7px;background:#2b4965}
+#matches button b{line-height:1.45}
+#matches button small{color:#bfd1e6}
+.article-actions{gap:16px}
+.article-actions .advance,.article-actions .btn-link,.chapter-links .film-link,.side-entry button,#clearFilter,.person-heading span,.roster-tools,.chapter-pager button,.chapter-index button,#heroDialog .contacts button[data-story]{display:inline-flex;align-items:center;gap:7px}
+.article-actions .advance{color:#274968;font-weight:700}
+.article-actions .advance:hover{color:var(--accent)}
+.article-actions .btn-link{white-space:normal}
+.article-actions button{min-height:42px}
+.article-actions svg{width:17px}
+.timeline-step strong{text-wrap:balance}
+#timelineArticle .facts{gap:8px}
+#stories .hero-tools,#heroes .hero-tools{margin-bottom:16px}
+#scount{font-size:14px;margin:0 0 15px}
+#slist{scroll-margin-top:16px}
+.reader{display:grid;grid-template-columns:clamp(272px,25vw,352px) minmax(0,1fr);gap:22px;align-items:start}
+#chooseChapter{display:none}
+.chapter-index{position:sticky;top:calc(var(--nav) + 20px);overflow:auto;max-height:min(590px,100vh - var(--nav) - 54px);scrollbar-width:thin;scrollbar-color:#55738f transparent}
+.chapter-index button{width:100%;min-height:56px;position:relative;gap:13px;text-align:left;font-size:15px;font-weight:650;padding:12px 14px;border-left:3px solid transparent;border-bottom:1px solid #435a754f;color:#d7e3f0}
+.chapter-index button span{font:italic 800 18px/1 Arial,sans-serif;color:#92abc7}
+.chapter-index button svg{width:15px;margin-left:auto;opacity:0}
+.chapter-index button[aria-current]{border-left-color:var(--orange);background:linear-gradient(100deg,#334f6b,#263c56);color:#fff}
+.chapter-index button[aria-current] span,.chapter-index button:hover span{color:#ffb155}
+.chapter-index button[aria-current] svg,.chapter-index button:hover svg{opacity:1;color:#ffb155}
+.chapter-index button:hover{background-color:#253b57}
+.chapter-index button:focus-visible{outline-offset:-3px}
+.reader-page{background:#14253a;border:1px solid #34506a;border-radius:7px;overflow:hidden;box-shadow:0 18px 44px #050f1e40}
+.chapter-scene{isolation:isolate;position:relative;display:flex;align-items:flex-end;min-height:clamp(212px,17vw,325px);background:#14253a}
+.chapter-scene>img,.chapter-scene:after{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 34%;z-index:-2}
+.chapter-scene:after{content:"";z-index:-1;background:linear-gradient(0deg,#071529fa,#08192b96 28%,transparent 78%),linear-gradient(90deg,#081a2f60,transparent 68%)}
+.chapter-scene>div,.chapter-copy,.chapter-pager{padding-inline:clamp(20px,2.4vw,38px)}
+.chapter-scene>div{padding-block:42px 24px}
+.chapter-scene h3{margin:8px 0 0;font-size:clamp(26px,2.45vw,44px);line-height:1.3;transform:skew(-7deg);text-shadow:0 3px 10px #0006;text-wrap:balance}
+.chapter-scene h3:focus{outline:0}
+.chapter-scene .kicker{font-size:15px;color:#ffb74f}
+.chapter-copy{padding-block:22px 24px;color:#e0ecf7;line-height:1.9}
+.chapter-copy .related{margin:18px 0;gap:8px}
+.chapter-copy .crew-chip{background:#203855}
+#stories .related button.crew-chip{padding:0 11px 0 0;gap:7px}
+.cameos{margin:18px 0 0;padding:14px 16px;background:#0f1f33;border-left:2px solid #496780;color:#bdd0e1;font-size:14px}
+.cameos strong{margin-right:11px;color:#f3f7fc}
+.cameos p+p{margin-top:5px}
+.chapter-links{display:flex;flex-wrap:wrap;align-items:center;gap:10px 17px;margin-top:18px}
+.chapter-links .film-link{font-size:14px;font-weight:750;color:#ffb869}
+.chapter-links a:hover,.side-entry button:hover{color:white}
+.chapter-pager{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #31455d;background:#102036}
+.chapter-pager button{min-height:50px;color:#dfebf8;font-size:15px;font-weight:650}
+.chapter-pager button:hover{color:#ffb660}
+.chapter-pager .before svg{transform:rotate(180deg)}
+.chapter-pager .after{margin-left:auto}
+.no-stories{background:#152a40;padding:20px}
+#clearStory{color:var(--blue);text-decoration:underline;margin-left:12px}
+.editions,.side-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.edition,.side-entry{background:#182c45;border:1px solid #344962;border-radius:4px;padding:17px 19px}
+.edition{display:grid;grid-template-columns:1fr 22px;align-content:center;gap:3px 12px;font-weight:650}
+.edition:hover{border-color:var(--accent);background:#203752}
+.edition small{word-break:break-word;color:#b4c5d8;font-weight:400}
+.edition svg{grid-column:2;grid-row:1/3;align-self:center;color:#94b8d8;width:17px}
+.side-entry h3{font-size:18px;margin:4px 0 9px}
+.side-entry p{font-size:15px;color:#cbd9e8;margin-bottom:12px}
+.side-entry button{font-size:14px;color:var(--blue);margin-right:10px}
+
+/* 英雄职业与阵营可以叠加筛选 */
+.roster-tools{gap:10px;flex-wrap:wrap}
+#roleFilter,#chooseChapter{font:inherit;font-size:15px;min-height:43px;min-width:0;border:1px solid #bdcee0;border-radius:4px;padding:8px 10px;color:#172e4a;background:white;cursor:pointer}
+#roleFilter:hover,#chooseChapter:hover{border-color:#f88012}
+#filterStatus:not([hidden]){display:flex;align-items:center;gap:10px;justify-content:space-between;color:#36516b;font-size:14px;margin:0 0 20px}
+#clearFilter{flex:none;margin:0;min-height:34px;color:#145785;font-size:14px;font-weight:650;text-decoration:none}
+#clearFilter:hover{text-decoration:underline}
+#clearFilter svg{width:16px}
+.person-heading{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.person-heading span{font-size:12px;color:#465d77;font-weight:650;gap:4px}
+.person-heading span svg{color:#465d77}
+.person-en{padding-top:4px}
+#heroDialog .contacts button[data-story]{color:var(--tint);gap:6px}
+.contacts button svg{width:16px}
+#heroDialog .dossier-switch button:disabled{opacity:.32}
+@media(min-width:741px){
+  .hero:before{background:linear-gradient(90deg,#091529 2%,#0d192e 19%,#0e1b31ef 26%,#0d1c31af 36%,transparent 60%),linear-gradient(0deg,#06142bef,transparent 35%)}
+  .hero-content{margin-top:10px}
+  .actions{margin-top:29px}
+}
+@media(max-width:1120px){
+ .roster-tools{flex:auto}
+ #heroes .hero-tools{align-items:stretch}
+ .editions,.side-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .person-heading h3{font-size:20px}
+ .chapter-index button{gap:9px;font-size:14px}
+ .reader{gap:14px}
+}
+@media(max-width:880px){
+ .reader{grid-template-columns:1fr}
+ .chapter-index{display:none}
+ #chooseChapter{display:block;width:100%;color:#fff;background:#1b344e;border-color:#506e8b;padding:11px}
+ .chapter-scene{min-height:215px}
+ .hero{padding-top:40px}
+ #sceneDots{gap:8px}
+ #sceneDots button{width:60px}
+ .hero-controls{bottom:24px}
+ .roster-tools{width:100%}
+ .roster-tools .search{flex:1}
+}
+@media(max-width:740px){
+ .hero{padding-top:clamp(180px,43vw,300px);padding-bottom:86px}
+ .hero-controls{bottom:17px}
+ #featureLink svg{width:25px;height:25px}
+ .slides{gap:0}
+ .slides>button{width:25px}
+ #sceneDots{gap:7px}
+ #sceneDots button{width:clamp(40px,10vw,60px);aspect-ratio:1.36;transform:skew(-5deg)}
+ #featureLink{gap:6px;max-width:34vw;text-align:right;line-height:1.35}
+ .chapter-scene{min-height:clamp(160px,45vw,242px)}
+ .chapter-copy{font-size:15px}
+ .chapter-scene>div{padding:32px 18px 16px}
+ .chapter-scene h3{font-size:23px}
+ .chapter-scene .kicker{font-size:12px}
+ .chapter-copy,.chapter-pager{padding-inline:16px}
+ .chapter-copy{padding-block:16px}
+ .chapter-index button{font-size:15px}
+ .edition,.side-entry{padding:14px 16px}
+ #matches button{gap:9px;padding-inline:12px}
+ #matches button b{font-size:14px}
+ .find-bar{padding:10px;gap:8px}
+ .find-bar input{font-size:16px}
+ .find-bar input::placeholder{font-size:14px}
+ #heroes .hero-tools{flex-direction:column}
+ .roster-tools{gap:7px}
+ .roster-tools .search{min-width:0;padding:9px;gap:6px}
+ .roster-tools input::placeholder{font-size:13px}
+ #roleFilter{font-size:14px;padding:6px}
+ .person-heading{gap:3px}
+ .person-heading h3{font-size:19px}
+ .person-heading span{font-size:11px}
+ /* 小屏可通过固定页头的站标回到首页，避免浮动按钮遮住右栏。 */
+ #toTop:not([hidden]){display:none}
+ #tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+ #tabs .filter-btn{padding-inline:2px;min-height:41px}
+ #matches button b,.person-en{overflow-wrap:anywhere}
+ .person-heading span{white-space:nowrap}
+ .article-actions{gap:12px 18px}
+ .article-actions .btn-link{width:100%}
+ .actions .button{min-height:46px}
+}
+@media(max-width:560px){
+ .editions,.side-list{grid-template-columns:1fr}
+ .chapter-copy .crew-chip{font-size:13px}
+}
+@media(max-width:390px){
+ #featureLink{max-width:27vw}
+ #featureLink svg{display:none}
+ #sceneDots button{width:37px}
+ .person-heading span{font-size:10px;gap:3px}
+ #matches button small{font-size:12px;white-space:normal;max-width:7em;flex-shrink:0}
+ .roster-tools .search svg{display:none}
+}
+@media(max-width:345px){
+ .hero .kicker{font-size:11px}
+ #sceneDots button{width:33px}
+ .hero .slides>button{width:24px}
+}
